@@ -21,7 +21,8 @@
     "test:e2e": "playwright test",
     "preview": "http-server .output/public -c-1",
     "postinstall": "nuxt prepare",
-    "docs:check": "node scripts/check-docs.mjs"
+    "docs:check": "node scripts/check-docs.mjs",
+    "catalogue:check": "node scripts/check-catalogue.mjs"
   },
   "dependencies": {
     "@bootstrap-vue-next/nuxt": "^1.0.0",
@@ -32,6 +33,8 @@
     "@nuxt/icon": "^2.6.2",
     "@vueuse/core": "^15.0.0",
     "@vueuse/integrations": "^15.0.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "bootstrap": "^5.3.8",
     "bootstrap-vue-next": "^1.2.3",
     "focus-trap": "^8.2.4",

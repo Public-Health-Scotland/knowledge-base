@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kb.publichealthscotland.scot/schemas/resource.schema.json",
+  "title": "Resource",
+  "description": "A textbook or guidance listed on the Develop pages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "type", "link"],
+  "properties": {
+    "title": {
+      "title": "Title",
+      "description": "The name shown on its card.",
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "title": "Short description",
+      "description": "One sentence shown on its card.",
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "title": "Type",
+      "description": "Textbook or Guidance.",
+      "enum": ["Textbook", "Guidance"]
+    },
+    "link": {
+      "title": "Link",
+      "description": "A full web address starting with https://.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "technology": {
+      "title": "Technology",
+      "description": "R, Python, Git or General.",
+      "enum": ["R", "Python", "Git", "General"]
+    },
+    "tags": {
+      "title": "Search tags",
+      "description": "Lower case words people might search for.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "order": {
+      "title": "Position",
+      "description": "Where it appears in lists, lowest first. Entries without one come last, by title.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "added": {
+      "title": "Added",
+      "description": "When it was added to the site. Written YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "title": "Last reviewed",
+      "description": "When someone last checked it's still right. Written YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    },
+    "review_interval": {
+      "title": "Review interval",
+      "description": "Months between reviews, from 1 to 36.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36
+    }
+  }
+}

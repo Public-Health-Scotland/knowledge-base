@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kb.publichealthscotland.scot/schemas/course.schema.json",
+  "title": "Course",
+  "description": "A course listed on the Develop pages. Its web address comes from its file name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "type", "technology", "level"],
+  "properties": {
+    "title": {
+      "title": "Title",
+      "description": "The course name, as shown on its card and page.",
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "title": "Short description",
+      "description": "One sentence shown on the course card.",
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "title": "How it's delivered",
+      "description": "In-Person Course, Online Course, or both, as a list.",
+      "type": "array",
+      "items": {
+        "enum": ["In-Person Course", "Online Course"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "technology": {
+      "title": "Technology",
+      "description": "R, Python, Git or General.",
+      "enum": ["R", "Python", "Git", "General"]
+    },
+    "level": {
+      "title": "Level",
+      "description": "1 (foundations), 2, 3, or General if it isn't part of a pathway.",
+      "enum": [1, 2, 3, "General"]
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "A few paragraphs for the course page. Separate paragraphs with a blank line.",
+      "type": "string",
+      "minLength": 1
+    },
+    "online": {
+      "title": "Online course",
+      "description": "Where to take it, a full web address starting with https://. Without one, an online course is \"Coming soon\".",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "booking": {
+      "title": "Booking form",
+      "description": "For an in-person course, a full web address starting with https://. Shown when bookings is open.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "description": "open shows a Book button, and needs a booking form. Otherwise closed.",
+      "enum": ["open", "closed"]
+    },
+    "timetable": {
+      "title": "Timetable",
+      "description": "How long the in-person course takes, e.g. 3 half days.",
+      "type": "string",
+      "minLength": 1
+    },
+    "materials": {
+      "title": "Materials",
+      "description": "In-person course materials, a full web address starting with https://.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "prereqs": {
+      "title": "Prerequisites",
+      "description": "Courses to do first: a list of their file names without .yml, e.g. introduction-to-r.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "related": {
+      "title": "Related pathways",
+      "description": "Other pathways it's useful for.",
+      "type": "array",
+      "items": {
+        "enum": ["R", "Python", "Git"]
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "title": "Search tags",
+      "description": "Lower case words people might search for.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "order": {
+      "title": "Position",
+      "description": "Where it appears in lists, lowest first. Entries without one come last, by title.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "added": {
+      "title": "Added",
+      "description": "When it was added to the site. Written YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "title": "Last reviewed",
+      "description": "When someone last checked it's still right. Written YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    },
+    "review_interval": {
+      "title": "Review interval",
+      "description": "Months between reviews, from 1 to 36.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36
+    }
+  }
+}

@@ -71,7 +71,7 @@
                       (course) =>
                         course.technology == 'R' &&
                         course.level == '1' &&
-                        course.link != '',
+                        available(course),
                     )"
                     :key="course.title"
                     class="grid"
@@ -90,42 +90,7 @@
                         </b-card-text>
 
                         <template #footer>
-                          <b-list-group flush>
-                            <b-list-group-item
-                              v-if="course.f2f != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              In-Person Course
-                              <!-- <b-button
-                                v-b-modal.booking-modal
-                                variant="primary"
-                                @click="selectedCourse = course">
-                                Book
-                              </b-button> -->
-                              <b-button variant="outline-secondary" disabled>
-                                Closed
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.online != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              Online Course
-                              <b-button
-                                :href="course.online"
-                                target="_blank"
-                                variant="info"
-                              >
-                                Start
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.f2f == '' && course.online == ''"
-                              class="coming-soon ms-auto"
-                            >
-                              <i>Coming Soon</i>
-                            </b-list-group-item>
-                          </b-list-group>
+                          <CourseOffers :course="course" />
                         </template>
                       </b-card>
                     </div>
@@ -144,7 +109,7 @@
                       (course) =>
                         course.technology == 'R' &&
                         course.level == '2' &&
-                        course.link != '',
+                        available(course),
                     )"
                     :key="course.title"
                     class="grid"
@@ -163,42 +128,7 @@
                         </b-card-text>
 
                         <template #footer>
-                          <b-list-group flush>
-                            <b-list-group-item
-                              v-if="course.f2f != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              In-Person Course
-                              <!-- <b-button
-                                v-b-modal.booking-modal
-                                variant="primary"
-                                @click="selectedCourse = course">
-                                Book
-                              </b-button> -->
-                              <b-button variant="outline-secondary" disabled>
-                                Closed
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.online != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              Online Course
-                              <b-button
-                                :href="course.online"
-                                target="_blank"
-                                variant="info"
-                              >
-                                Start
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.f2f == '' && course.online == ''"
-                              class="coming-soon ms-auto"
-                            >
-                              <i>Coming Soon</i>
-                            </b-list-group-item>
-                          </b-list-group>
+                          <CourseOffers :course="course" />
                         </template>
                       </b-card>
                     </div>
@@ -218,7 +148,7 @@
                       (course) =>
                         course.technology == 'R' &&
                         course.level == '3' &&
-                        course.link != '',
+                        available(course),
                     )"
                     :key="course.title"
                     class="grid"
@@ -237,42 +167,7 @@
                         </b-card-text>
 
                         <template #footer>
-                          <b-list-group flush>
-                            <b-list-group-item
-                              v-if="course.f2f != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              In-Person Course
-                              <!-- <b-button
-                                v-b-modal.booking-modal
-                                variant="primary"
-                                @click="selectedCourse = course">
-                                Book
-                              </b-button> -->
-                              <b-button variant="outline-secondary" disabled>
-                                Closed
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.online != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              Online Course
-                              <b-button
-                                :href="course.online"
-                                target="_blank"
-                                variant="info"
-                              >
-                                Start
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.f2f == '' && course.online == ''"
-                              class="coming-soon ms-auto"
-                            >
-                              <i>Coming Soon</i>
-                            </b-list-group-item>
-                          </b-list-group>
+                          <CourseOffers :course="course" />
                         </template>
                       </b-card>
                     </div>
@@ -308,42 +203,7 @@
                         </b-card-text>
 
                         <template #footer>
-                          <b-list-group flush>
-                            <b-list-group-item
-                              v-if="course.f2f != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              In-Person Course
-                              <!-- <b-button
-                                v-b-modal.booking-modal
-                                variant="primary"
-                                @click="selectedCourse = course">
-                                Book
-                              </b-button> -->
-                              <b-button variant="outline-secondary" disabled
-                                >Closed</b-button
-                              >
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.online != ''"
-                              class="d-flex justify-content-between align-items-center"
-                            >
-                              Online Course
-                              <b-button
-                                :href="course.online"
-                                target="_blank"
-                                variant="info"
-                              >
-                                Start
-                              </b-button>
-                            </b-list-group-item>
-                            <b-list-group-item
-                              v-if="course.f2f == '' && course.online == ''"
-                              class="coming-soon ms-auto"
-                            >
-                              <i>Coming Soon</i>
-                            </b-list-group-item>
-                          </b-list-group>
+                          <CourseOffers :course="course" />
                         </template>
                       </b-card>
                     </div>
@@ -355,44 +215,18 @@
         </b-row>
       </div>
     </div>
-
-    <b-modal id="booking-modal" size="xl" lazy>
-      If this content doesn't load,
-      <a target="_blank" :href="selectedCourse.f2f">click here</a> to open in a
-      browser tab.
-      <br />
-      <div v-if="selectedCourse.f2f">
-        <iframe
-          width="640px"
-          height="1550px"
-          :src="selectedCourse.f2f"
-          frameborder="0"
-          marginwidth="0"
-          marginheight="0"
-          style="border: none; width: 100%"
-          allowfullscreen
-          webkitallowfullscreen
-          mozallowfullscreen
-          msallowfullscreen
-        >
-        </iframe>
-      </div>
-    </b-modal>
   </div>
 </template>
 
 <script>
-import courses from "@/assets/courses.json";
-import resources from "@/assets/resources.json";
+import { available } from "~~/lib/catalogue/course.mjs";
+import { courses } from "#catalogue";
 
 export default {
   data() {
-    return {
-      courses,
-      resources,
-      selectedCourse: {},
-    };
+    return { courses };
   },
+  methods: { available },
 };
 </script>
 
@@ -429,11 +263,6 @@ b-dropdown {
 
 .grid {
   display: grid;
-}
-
-.coming-soon {
-  color: var(--phs-blue);
-  float: right;
 }
 
 footer {

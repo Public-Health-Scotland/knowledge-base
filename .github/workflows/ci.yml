@@ -26,11 +26,15 @@ jobs:
           # Pull request code runs in this job; don't leave the token in .git.
           persist-credentials: false
 
-      # The docs pages are built from technical-docs, as on deploy.
+      # The docs pages are built from technical-docs, as on deploy. For a
+      # release that needs technical-docs changes that aren't merged yet, set
+      # the KB_DOCS_REF repository variable to their branch. Only pull requests
+      # to or from a release branch, and pushes to one, use it.
       - name: Checkout technical-docs
         uses: actions/checkout@v7
         with:
           repository: Public-Health-Scotland/technical-docs
+          ref: ${{ (startsWith(github.base_ref || github.ref_name, 'release/') || startsWith(github.head_ref, 'release/')) && vars.KB_DOCS_REF || 'main' }}
           path: .content-src/technical-docs
           persist-credentials: false
 
@@ -60,7 +64,9 @@ jobs:
       # Reports problems in technical-docs on the job summary. Content problems
       # are fixed in technical-docs, so they never fail this repository's CI.
       - name: Check documentation content
-        run: npm run docs:check -- --format github --advisory
+        run: |
+          npm run docs:check -- --format github --advisory
+          npm run catalogue:check -- --advisory
 
       - name: Generate static site
         run: npm run generate

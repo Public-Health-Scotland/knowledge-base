@@ -221,3 +221,34 @@ test("home page icons stay still for people who ask for less motion", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await coursesIconPlaysOnFocus(page)).toBe(false);
 });
+
+test("in-person courses say they aren't running and offer their materials", async ({
+  page,
+}) => {
+  await page.goto("/develop/");
+  const card = page.locator(".card", {
+    has: page.getByRole("heading", { name: "R Shiny", exact: true }),
+  });
+  await expect(card).toContainText("Not currently running");
+  await expect(
+    card.getByRole("link", { name: "Materials for R Shiny" }),
+  ).toHaveAttribute("href", /^https:/);
+  await expect(page.getByText("including waitlists")).toHaveCount(0);
+
+  await page.goto("/develop/r-shiny/");
+  await expect(page.getByText("Not currently running")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Book/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Book/ })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Data Visualisation in R" }),
+  ).toBeVisible();
+});
+
+test("the course list and schemas are published", async ({ request }) => {
+  const list = await (await request.get("/api/catalogue.json")).json();
+  expect(list.courses.length).toBeGreaterThan(0);
+  expect(list.courses[0]).toHaveProperty("slug");
+  for (const name of ["course", "resource"]) {
+    expect((await request.get(`/schemas/${name}.schema.json`)).ok()).toBe(true);
+  }
+});

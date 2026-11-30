@@ -1,10 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-
-// Course pages are generated from the catalogue so each has a real HTML file.
-const courses = JSON.parse(
-  readFileSync(new URL("./app/assets/courses.json", import.meta.url), "utf8"),
-);
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-01",
@@ -99,7 +94,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
-      routes: ["/", ...courses.map((course) => `/develop/${course.slug}`)],
+      routes: ["/"],
     },
   },
 });
