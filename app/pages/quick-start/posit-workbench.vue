@@ -79,12 +79,10 @@
                 <li>
                   In a supported browser (Microsoft Edge or Google Chrome),
                   navigate to the
-                  <a
-                    target="_blank"
+                  <ExternalLink
                     href="https://pwb-prod.publichealthscotland.org/"
+                    >PHS Posit Workbench</ExternalLink
                   >
-                    PHS Posit Workbench
-                  </a>
                   login page.
                 </li>
                 <li>
@@ -265,11 +263,9 @@
                     >Posit Support</NuxtLink
                   >
                   guidance here, including troubleshooting steps, a link to the
-                  <a
-                    target="_blank"
+                  <ExternalLink
                     href="https://teams.microsoft.com/l/team/19%3Ae9f55a12b7d94ef49877ff455a07f035%40thread.tacv2/conversations?groupId=ec4250f9-b70a-4f32-9372-a232ccb4f713&tenantId=10efe0bd-a030-4bca-809c-b5e6745e499a"
-                  >
-                    PHS Data and Intelligence Forum</a
+                    >PHS Data and Intelligence Forum</ExternalLink
                   >
                   for community support, and details on how to raise specific
                   issues.

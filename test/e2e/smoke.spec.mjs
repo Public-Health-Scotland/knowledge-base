@@ -323,3 +323,22 @@ test("the R pathway lists courses by their level and tags", async ({
     ).toBeVisible();
   }
 });
+
+test("course links are named in full for screen readers and tooltips", async ({
+  page,
+}) => {
+  await page.goto("/develop/introduction-to-r/");
+  const name = "Start Introduction to R course (opens in new tab)";
+  const start = page.getByRole("link", { name, exact: true });
+  await expect(start).toHaveText("Start");
+  await expect(start).toHaveAttribute("title", name);
+
+  // Chrome would otherwise give the tooltip to screen readers as well.
+  const client = await page.context().newCDPSession(page);
+  const { nodes } = await client.send("Accessibility.getFullAXTree");
+  const links = nodes.filter((node) =>
+    node.name?.value.endsWith("(opens in new tab)"),
+  );
+  expect(links.length).toBeGreaterThan(1);
+  expect(links.filter((node) => node.description?.value)).toEqual([]);
+});

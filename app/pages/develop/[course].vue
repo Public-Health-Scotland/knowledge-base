@@ -58,7 +58,9 @@
         </p>
         <h5 v-if="course.materials" class="pt-2">In-Person Materials</h5>
         <p v-if="course.materials">
-          <a :href="course.materials" target="_blank">{{ course.materials }}</a>
+          <ExternalLink :href="course.materials">{{
+            course.materials
+          }}</ExternalLink>
         </p>
       </b-col>
     </b-row>

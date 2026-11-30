@@ -73,6 +73,10 @@ Courses and resources are kept in [technical-docs](https://github.com/Public-Hea
 
 `schemas/` says what each file can contain. `npm run catalogue:check` explains any problems. An entry with a problem is left out of the site and reported in the build log, so it can't stop other content being published. The build only stops if there are no courses at all.
 
+### Links to other sites
+
+Use `<ExternalLink href="…">`, which opens a new tab and says so with an icon, to screen readers and in its tooltip. Links in docs get the same when they're rendered (`lib/external-links.mjs`). The end-to-end tests check every page.
+
 ### Styles and brand
 
 Colours, fonts and spacing come from the PHS brand tokens in `app/assets/styles/brand/`, which Bootstrap is built from. Pages use them as CSS custom properties, e.g. `color: var(--phs-purple)`. Stylelint rejects hex colours anywhere else, and `test/unit/brand.test.mjs` checks text colours meet WCAG AA contrast. The token names match PHS's shared brand tokens, so the folder can be replaced by published PHS web styles later. Fonts (Source Sans 3 and Source Code Pro) are bundled with the site.

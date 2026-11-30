@@ -5,13 +5,12 @@
       class="d-flex justify-content-between align-items-center gap-2"
     >
       In-Person Course
-      <a
+      <ExternalLink
         v-if="bookable"
         :href="course.booking"
-        target="_blank"
-        rel="noopener noreferrer"
         class="btn btn-primary"
-        >Book<span class="visually-hidden"> {{ course.title }}</span></a
+        :label="`Book ${course.title} course`"
+        >Book</ExternalLink
       >
       <button v-else type="button" class="btn closed" disabled>
         Closed<span class="visually-hidden">
@@ -24,12 +23,11 @@
       class="d-flex justify-content-between align-items-center"
     >
       Online Course
-      <a
+      <ExternalLink
         :href="course.online"
-        target="_blank"
-        rel="noopener noreferrer"
         class="btn btn-primary"
-        >Start<span class="visually-hidden"> {{ course.title }}</span></a
+        :label="`Start ${course.title} course`"
+        >Start</ExternalLink
       >
     </b-list-group-item>
     <b-list-group-item v-if="!available(course)" class="text-end">

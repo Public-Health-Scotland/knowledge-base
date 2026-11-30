@@ -63,10 +63,9 @@
                 <p class="my-4">
                   <strong>Knowledge Base Enquiry</strong> - Feedback, issues, or
                   suggestions for the knowledge base?
-                  <a
+                  <ExternalLink
                     href="https://github.com/Public-Health-Scotland/knowledge-base/issues/new/choose"
-                    target="_blank"
-                    >Open an issue</a
+                    >Open an issue</ExternalLink
                   >
                   on the GitHub repo or
                   <a
@@ -93,21 +92,27 @@
           <b-nav>
             <b-nav-item to="/accessibility/">Accessibility</b-nav-item>
             <b-nav-item v-b-modal.attribution-modal>Attributions</b-nav-item>
-            <b-nav-item
-              href="https://www.publichealthscotland.scot/contact-us/freedom-of-information-foi-and-environmental-information-regulation-eir-requests/"
-              target="_blank"
-              >Freedom of Information</b-nav-item
-            >
-            <b-nav-item
-              href="https://www.publichealthscotland.scot/terms-and-conditions/"
-              target="_blank"
-              >Terms and Conditions</b-nav-item
-            >
-            <b-nav-item
-              href="https://www.publichealthscotland.scot/our-privacy-notice/organisational-background/"
-              target="_blank"
-              >Privacy notice</b-nav-item
-            >
+            <li class="nav-item">
+              <ExternalLink
+                class="nav-link"
+                href="https://www.publichealthscotland.scot/contact-us/freedom-of-information-foi-and-environmental-information-regulation-eir-requests/"
+                >Freedom of Information</ExternalLink
+              >
+            </li>
+            <li class="nav-item">
+              <ExternalLink
+                class="nav-link"
+                href="https://www.publichealthscotland.scot/terms-and-conditions/"
+                >Terms and Conditions</ExternalLink
+              >
+            </li>
+            <li class="nav-item">
+              <ExternalLink
+                class="nav-link"
+                href="https://www.publichealthscotland.scot/our-privacy-notice/organisational-background/"
+                >Privacy notice</ExternalLink
+              >
+            </li>
             <li class="nav-item">
               <span class="nav-link text-body-secondary">
                 © Public Health Scotland
@@ -133,22 +138,12 @@
       <ul>
         <li>
           Icons by
-          <a
-            href="https://lucide.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Lucide</a
-          >
+          <ExternalLink href="https://lucide.dev/">Lucide</ExternalLink>
           (ISC licence)
         </li>
         <li>
           Animated icons on the home page by
-          <a
-            href="https://lordicon.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Lordicon</a
-          >
+          <ExternalLink href="https://lordicon.com/">Lordicon</ExternalLink>
           (free licence)
         </li>
       </ul>
@@ -157,8 +152,8 @@
     <!-- lazy: the form loads from Microsoft only when the dialog opens. -->
     <b-modal id="feedback-modal" size="xl" lazy>
       If this content doesn't load,
-      <a target="_blank" href="https://forms.office.com/r/RhjP2yNq4y"
-        >click here</a
+      <ExternalLink href="https://forms.office.com/r/RhjP2yNq4y"
+        >click here</ExternalLink
       >
       to open in a browser tab.
       <br />

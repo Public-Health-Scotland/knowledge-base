@@ -51,35 +51,47 @@
             <Icon name="lucide:users" size="24" class="icon-accent" />
           </div>
           <div class="d-flex align-items-center social-link">
-            <img class="icon" src="/teams-logo.png" alt="Teams logo" /><b-link
+            <img
+              class="icon"
+              src="/teams-logo.png"
+              alt="Teams logo"
+            /><ExternalLink
               href="https://teams.microsoft.com/l/team/19%3ae9f55a12b7d94ef49877ff455a07f035%40thread.tacv2/conversations?groupId=ec4250f9-b70a-4f32-9372-a232ccb4f713&tenantId=10efe0bd-a030-4bca-809c-b5e6745e499a"
-              target="_blank"
               class="mb-0"
-              >PHS R User Group</b-link
+              >PHS R User Group</ExternalLink
             >
           </div>
           <div class="d-flex align-items-center social-link">
-            <img class="icon" src="/teams-logo.png" alt="Teams logo" /><b-link
+            <img
+              class="icon"
+              src="/teams-logo.png"
+              alt="Teams logo"
+            /><ExternalLink
               href="https://teams.microsoft.com/l/team/19%3ade52fa8e8e3847e0bee59ad4322fbb04%40thread.tacv2/conversations?groupId=1d322b44-bb66-4789-bb8e-1c5cffc733b7&tenantId=10efe0bd-a030-4bca-809c-b5e6745e499a"
-              target="_blank"
               class="mb-0"
-              >PHS People Development Hub</b-link
+              >PHS People Development Hub</ExternalLink
             >
           </div>
           <div class="d-flex align-items-center social-link">
-            <img class="icon" src="/teams-logo.png" alt="Teams logo" /><b-link
+            <img
+              class="icon"
+              src="/teams-logo.png"
+              alt="Teams logo"
+            /><ExternalLink
               href="https://teams.microsoft.com/l/team/19%3aQZ7-PbFVcziG2piHLt1_ifey3I2cwFL0yBuTSS8vVao1%40thread.tacv2/conversations?groupId=106d08f3-9026-40e2-b3c7-87cd87304d58&tenantId=10efe0bd-a030-4bca-809c-b5e6745e499a"
-              target="_blank"
               class="mb-0"
-              >KIND Learning Network</b-link
+              >KIND Learning Network</ExternalLink
             >
           </div>
           <div class="d-flex align-items-center social-link">
-            <img class="icon" src="/slack-logo.png" alt="Slack logo" /><b-link
+            <img
+              class="icon"
+              src="/slack-logo.png"
+              alt="Slack logo"
+            /><ExternalLink
               href="https://datasciencescotland.slack.com"
-              target="_blank"
               class="mb-0"
-              >Data Science Scotland</b-link
+              >Data Science Scotland</ExternalLink
             >
           </div>
         </b-card>
@@ -99,16 +111,14 @@
             <p>
               PHS have an internally developed R package for common tasks
               related to Public Health data. Check out
-              <a
+              <ExternalLink
                 href="https://github.com/Public-Health-Scotland/phsmethods"
-                target="_blank"
-                >phsmethods</a
+                >phsmethods</ExternalLink
               >
               on GitHub or get familiar with the
-              <a
-                target="_blank"
+              <ExternalLink
                 href="https://scotland.shinyapps.io/phs-learnr-phsmethods/"
-                >online course</a
+                >online course</ExternalLink
               >. Also, feel free to get in touch with the
               <a
                 href="mailto:phs.transformingpublishing@phs.scot?Subject=DSKB - phsmethods"
@@ -135,8 +145,8 @@
               <Icon name="lucide:book" size="24" class="icon-accent" />
             </b-col>
             <b-col>
-              <a target="_blank" href="https://r4ds.had.co.nz/index.html"
-                >R for Data Science (R4DS)</a
+              <ExternalLink href="https://r4ds.had.co.nz/index.html"
+                >R for Data Science (R4DS)</ExternalLink
               >
               <i>Hadley Wickham & Garrett Grolemund</i>
               <p class="mb-0">
@@ -153,7 +163,9 @@
               <Icon name="lucide:book" size="24" class="icon-accent" />
             </b-col>
             <b-col>
-              <a target="_blank" href="http://adv-r.had.co.nz/">Advanced R</a>
+              <ExternalLink href="http://adv-r.had.co.nz/"
+                >Advanced R</ExternalLink
+              >
               <i>Hadley Wickham</i>
               <p class="mb-0">
                 "This book is designed primarily for R users who want to improve
@@ -169,10 +181,9 @@
               <Icon name="lucide:file-text" size="24" class="icon-accent" />
             </b-col>
             <b-col>
-              <a
-                target="_blank"
+              <ExternalLink
                 href="https://colinfay.me/explain-environments-eli5/"
-                >Explain R environments like I’m 5</a
+                >Explain R environments like I’m 5</ExternalLink
               >
               <i>All Code No Brain, Collin Fay</i>
               <p class="mb-0">

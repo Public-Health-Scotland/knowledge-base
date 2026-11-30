@@ -127,26 +127,24 @@
                   class="d-flex justify-content-between align-items-center"
                 >
                   Guidance
-                  <b-button
+                  <ExternalLink
                     :href="resource.link"
-                    target="_blank"
-                    variant="primary"
+                    :label="`Open ${resource.title}`"
+                    class="btn btn-primary"
+                    >Open</ExternalLink
                   >
-                    Open
-                  </b-button>
                 </b-list-group-item>
                 <b-list-group-item
                   v-if="resource.type == 'Textbook'"
                   class="d-flex justify-content-between align-items-center"
                 >
                   Textbook
-                  <b-button
+                  <ExternalLink
                     :href="resource.link"
-                    target="_blank"
-                    variant="primary"
+                    :label="`Open ${resource.title}`"
+                    class="btn btn-primary"
+                    >Open</ExternalLink
                   >
-                    Open
-                  </b-button>
                 </b-list-group-item>
               </b-list-group>
             </template>
