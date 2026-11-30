@@ -5,7 +5,7 @@
   "description": "A course listed on the Develop pages. Its web address comes from its file name.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "description", "type", "technology", "level"],
+  "required": ["title", "description", "type", "level"],
   "properties": {
     "title": {
       "title": "Title",
@@ -28,11 +28,6 @@
       },
       "minItems": 1,
       "uniqueItems": true
-    },
-    "technology": {
-      "title": "Technology",
-      "description": "R, Python, Git or General.",
-      "enum": ["R", "Python", "Git", "General"]
     },
     "level": {
       "title": "Level",
@@ -89,20 +84,20 @@
     },
     "related": {
       "title": "Related pathways",
-      "description": "Other pathways it's useful for.",
+      "description": "Other pathways it's useful for: r, python or git.",
       "type": "array",
       "items": {
-        "enum": ["R", "Python", "Git"]
+        "enum": ["r", "python", "git"]
       },
       "uniqueItems": true
     },
     "tags": {
-      "title": "Search tags",
-      "description": "Lower case words people might search for.",
+      "title": "Tags",
+      "description": "What it teaches and words people might search for, in lower case. r, python or git puts it on that pathway.",
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
+        "pattern": "^[^A-Z]+$"
       },
       "uniqueItems": true
     },
@@ -111,25 +106,6 @@
       "description": "Where it appears in lists, lowest first. Entries without one come last, by title.",
       "type": "integer",
       "minimum": 1
-    },
-    "added": {
-      "title": "Added",
-      "description": "When it was added to the site. Written YYYY-MM-DD.",
-      "type": "string",
-      "format": "date"
-    },
-    "last_reviewed": {
-      "title": "Last reviewed",
-      "description": "When someone last checked it's still right. Written YYYY-MM-DD.",
-      "type": "string",
-      "format": "date"
-    },
-    "review_interval": {
-      "title": "Review interval",
-      "description": "Months between reviews, from 1 to 36.",
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 36
     }
   }
 }

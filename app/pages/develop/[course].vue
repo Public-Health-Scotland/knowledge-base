@@ -18,7 +18,7 @@
           <CourseOffers :course="course" :materials="false" />
         </b-card>
 
-        <b-card v-if="course.technology == 'R'" class="mb-5 pathway-notice">
+        <b-card v-if="course.tags.includes('r')" class="mb-5 pathway-notice">
           <h6 class="pathway-notice">
             Part of the
             <strong

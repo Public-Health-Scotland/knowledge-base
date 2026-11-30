@@ -8,14 +8,14 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { available } from "../../lib/catalogue/course.mjs";
+import { available, matches } from "../../lib/catalogue/course.mjs";
 import { loadCatalogue } from "../../lib/catalogue/load.mjs";
 
 const COURSE = {
   title: "A Course",
   description: "What it teaches.",
   type: ["Online Course"],
-  technology: "R",
+  tags: ["r"],
   level: 1,
 };
 
@@ -50,9 +50,9 @@ describe("loadCatalogue", () => {
   it("keeps dates as they're written", () => {
     write(
       ".courses/a.yml",
-      "title: A\ndescription: B\ntype: [Online Course]\ntechnology: General\nlevel: General\nadded: 2021-02-03\n",
+      "title: A\ndescription: B\ntype: [Online Course]\nlevel: General\ntimetable: 2021-02-03\n",
     );
-    expect(load().courses[0].added).toBe("2021-02-03");
+    expect(load().courses[0].timetable).toBe("2021-02-03");
   });
 
   it("sorts by order, then title", () => {
@@ -77,7 +77,7 @@ describe("loadCatalogue", () => {
     );
     expect(load().resources[0]).toMatchObject({
       slug: "guide",
-      technology: "General",
+      tags: [],
     });
   });
 
@@ -101,7 +101,11 @@ describe("problems", () => {
     ["type", { type: ["Workshop"] }, /In-Person Course, Online Course/],
     ["type", { type: "Online Course" }, /should be a list/],
     ["type", { type: [] }, /"type"/],
-    ["added", { added: "2021-02-30" }, /YYYY-MM-DD/],
+    ["tags", { tags: ["R"] }, /lower case/],
+    ["tags", { tags: ["rr"] }, /needs one of "r", "python", "git"/],
+    ["tags", { tags: undefined }, /needs one of/],
+    ["related", { related: ["R"] }, /r, python or git/],
+    ["technology", { technology: "R" }, /isn't a course field/],
     ["bookings", { bookings: "open" }, /no booking form/],
     ["constructor", { constructor: "x" }, /isn't a course field/],
   ])("%s: explains it and leaves the course out", (field, change, message) => {
@@ -129,7 +133,7 @@ describe("problems", () => {
   it("never lets an entry set an object's prototype", () => {
     write(
       ".courses/a.yml",
-      'title: A\ndescription: B\ntype: [Online Course]\ntechnology: R\nlevel: 1\n"__proto__": { online: x }\n',
+      'title: A\ndescription: B\ntype: [Online Course]\ntags: [r]\nlevel: 1\n"__proto__": { online: x }\n',
     );
     expect(load().courses).toEqual([]);
   });
@@ -151,6 +155,32 @@ describe("problems", () => {
     expect(problems).toEqual([
       expect.objectContaining({ code: "KB103", file: ".courses/b.yml" }),
     ]);
+  });
+});
+
+it("doesn't need a pathway tag when the level is General", () => {
+  course("a.yml", { tags: undefined, level: "General" });
+  expect(load().courses[0].tags).toEqual([]);
+  expect(load().problems).toEqual([]);
+});
+
+describe("matches", () => {
+  const entry = {
+    title: "Writing Reports",
+    description: "About markdown.",
+    tags: ["r", "sql"],
+  };
+  it.each([
+    ["", true],
+    ["r", true],
+    ["R", true],
+    ["w", false],
+    ["sql", true],
+    ["REPORT", true],
+    ["markdown", true],
+    ["python", false],
+  ])("%j: %s", (search, expected) => {
+    expect(matches(entry, search)).toBe(expected);
   });
 });
 

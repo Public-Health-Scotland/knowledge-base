@@ -158,7 +158,7 @@
 </template>
 
 <script>
-import { available } from "~~/lib/catalogue/course.mjs";
+import { available, matches } from "~~/lib/catalogue/course.mjs";
 import { courses, resources } from "#catalogue";
 
 export default {
@@ -194,22 +194,7 @@ export default {
         courses = courses.filter(available);
       }
 
-      if (this.search.length > 0 && this.search.length <= 1) {
-        courses = courses.filter((course) => {
-          if (course.tags.includes(this.search.toLowerCase())) return true;
-          else return false;
-        });
-      } else if (this.search.length > 1) {
-        courses = courses.filter((course) => {
-          if (course.title.toLowerCase().includes(this.search.toLowerCase()))
-            return true;
-          else if (
-            course.description.toLowerCase().includes(this.search.toLowerCase())
-          )
-            return true;
-          else return false;
-        });
-      }
+      courses = courses.filter((course) => matches(course, this.search));
 
       if (
         this.filterSelected.includes("In-Person Course") &&
@@ -248,24 +233,9 @@ export default {
         resources = resources.filter((resource) => resource.link != "");
       }
 
-      if (this.search.length > 0 && this.search.length <= 1) {
-        resources = resources.filter((resource) => {
-          if (resource.tags.includes(this.search.toLowerCase())) return true;
-          else return false;
-        });
-      } else if (this.search.length > 1) {
-        resources = resources.filter((resource) => {
-          if (resource.title.toLowerCase().includes(this.search.toLowerCase()))
-            return true;
-          else if (
-            resource.description
-              .toLowerCase()
-              .includes(this.search.toLowerCase())
-          )
-            return true;
-          else return false;
-        });
-      }
+      resources = resources.filter((resource) =>
+        matches(resource, this.search),
+      );
 
       resources = resources.filter((resource) => {
         if (this.filterSelected.includes(resource.type)) return true;

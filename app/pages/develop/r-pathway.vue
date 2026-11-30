@@ -69,7 +69,7 @@
                   <b-col
                     v-for="course in courses.filter(
                       (course) =>
-                        course.technology == 'R' &&
+                        course.tags.includes('r') &&
                         course.level == '1' &&
                         available(course),
                     )"
@@ -107,7 +107,7 @@
                   <b-col
                     v-for="course in courses.filter(
                       (course) =>
-                        course.technology == 'R' &&
+                        course.tags.includes('r') &&
                         course.level == '2' &&
                         available(course),
                     )"
@@ -146,7 +146,7 @@
                   <b-col
                     v-for="course in courses.filter(
                       (course) =>
-                        course.technology == 'R' &&
+                        course.tags.includes('r') &&
                         course.level == '3' &&
                         available(course),
                     )"
@@ -183,7 +183,7 @@
                 <b-row cols="1" cols-md="2" cols-lg="3" class="pr-md-0 pr-lg-5">
                   <b-col
                     v-for="course in courses.filter((course) =>
-                      course.related.includes('R'),
+                      course.related.includes('r'),
                     )"
                     :key="course.title"
                     class="grid"

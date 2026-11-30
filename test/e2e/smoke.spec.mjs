@@ -252,3 +252,35 @@ test("the course list and schemas are published", async ({ request }) => {
     expect((await request.get(`/schemas/${name}.schema.json`)).ok()).toBe(true);
   }
 });
+
+test("develop page search finds courses by their tags", async ({ page }) => {
+  await page.goto("/develop/");
+  const search = page.getByRole("searchbox", {
+    name: "Search courses and resources",
+  });
+  const heading = (name) => page.getByRole("heading", { name, exact: true });
+
+  await search.fill("modelling");
+  await expect(heading("Introduction to Git")).toHaveCount(0);
+  await expect(heading("Introduction to decision trees in R")).toBeVisible();
+
+  await search.fill("r");
+  await expect(heading("Introduction to R")).toBeVisible();
+  await expect(heading("Introduction to Git")).toHaveCount(0);
+});
+
+test("the R pathway lists courses by their level and tags", async ({
+  page,
+}) => {
+  await page.goto("/develop/r-pathway/");
+  for (const name of [
+    "Introduction to R",
+    "SQL in R",
+    "R Shiny",
+    "Introduction to Git",
+  ]) {
+    await expect(
+      page.getByRole("link", { name, exact: true }).first(),
+    ).toBeVisible();
+  }
+});

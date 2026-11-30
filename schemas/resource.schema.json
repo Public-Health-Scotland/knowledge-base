@@ -31,18 +31,13 @@
       "format": "uri",
       "pattern": "^https://"
     },
-    "technology": {
-      "title": "Technology",
-      "description": "R, Python, Git or General.",
-      "enum": ["R", "Python", "Git", "General"]
-    },
     "tags": {
       "title": "Search tags",
       "description": "Lower case words people might search for.",
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
+        "pattern": "^[^A-Z]+$"
       },
       "uniqueItems": true
     },
@@ -51,25 +46,6 @@
       "description": "Where it appears in lists, lowest first. Entries without one come last, by title.",
       "type": "integer",
       "minimum": 1
-    },
-    "added": {
-      "title": "Added",
-      "description": "When it was added to the site. Written YYYY-MM-DD.",
-      "type": "string",
-      "format": "date"
-    },
-    "last_reviewed": {
-      "title": "Last reviewed",
-      "description": "When someone last checked it's still right. Written YYYY-MM-DD.",
-      "type": "string",
-      "format": "date"
-    },
-    "review_interval": {
-      "title": "Review interval",
-      "description": "Months between reviews, from 1 to 36.",
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 36
     }
   }
 }
