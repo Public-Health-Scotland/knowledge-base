@@ -222,26 +222,65 @@ test("home page icons stay still for people who ask for less motion", async ({
   expect(await coursesIconPlaysOnFocus(page)).toBe(false);
 });
 
-test("in-person courses say they aren't running and offer their materials", async ({
+test("in-person courses that aren't running have a readable Closed button", async ({
   page,
 }) => {
+  const closed = (name) =>
+    page.getByRole("button", { name: `Closed ${name} in-person course` });
+
   await page.goto("/develop/");
   const card = page.locator(".card", {
     has: page.getByRole("heading", { name: "R Shiny", exact: true }),
   });
-  await expect(card).toContainText("Not currently running");
-  await expect(
-    card.getByRole("link", { name: "Materials for R Shiny" }),
-  ).toHaveAttribute("href", /^https:/);
+  await expect(card.getByRole("button", { name: /^Closed/ })).toBeDisabled();
+  await expect(card.getByRole("link", { name: /^Materials/ })).toHaveCount(0);
   await expect(page.getByText("including waitlists")).toHaveCount(0);
 
   await page.goto("/develop/r-shiny/");
-  await expect(page.getByText("Not currently running")).toBeVisible();
+  await expect(closed("R Shiny")).toBeDisabled();
+  await expect(
+    page.getByRole("link", { name: /RShiny-training/ }),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: /^Book/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Book/ })).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Data Visualisation in R" }),
   ).toBeVisible();
+});
+
+test("the Closed button is shown everywhere and has enough contrast", async ({
+  page,
+}) => {
+  for (const [path, count] of [
+    ["/develop/", 3],
+    ["/develop/r-pathway/", 3],
+    ["/develop/introduction-to-git/", 1],
+    ["/develop/introduction-to-r/", 1],
+    ["/develop/r-shiny/", 1],
+  ]) {
+    await page.goto(path);
+    const buttons = page.getByRole("button", { name: /^Closed .+ course$/ });
+    await expect(buttons).toHaveCount(count);
+    for (const button of await buttons.all()) {
+      await expect(button).toBeDisabled();
+      // axe doesn't check the contrast of disabled buttons.
+      const contrast = await button.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const luminance = (colour) => {
+          const [r, g, b] = colour.match(/[\d.]+/g).map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const [dark, light] = [style.color, style.backgroundColor]
+          .map(luminance)
+          .sort((a, b) => a - b);
+        return style.opacity === "1" ? (light + 0.05) / (dark + 0.05) : 0;
+      });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+    }
+  }
 });
 
 test("the course list and schemas are published", async ({ request }) => {

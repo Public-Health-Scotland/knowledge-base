@@ -4,12 +4,7 @@
       v-if="inPerson(course)"
       class="d-flex justify-content-between align-items-center gap-2"
     >
-      <span>
-        In-Person Course
-        <span v-if="!bookable" class="d-block small"
-          >Not currently running</span
-        >
-      </span>
+      In-Person Course
       <a
         v-if="bookable"
         :href="course.booking"
@@ -18,15 +13,11 @@
         class="btn btn-primary"
         >Book<span class="visually-hidden"> {{ course.title }}</span></a
       >
-      <a
-        v-else-if="materials && course.materials"
-        :href="course.materials"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Materials<span class="visually-hidden">
-          for {{ course.title }}</span
-        ></a
-      >
+      <button v-else type="button" class="btn closed" disabled>
+        Closed<span class="visually-hidden">
+          {{ course.title }} in-person course</span
+        >
+      </button>
     </b-list-group-item>
     <b-list-group-item
       v-if="course.online"
@@ -48,17 +39,25 @@
 </template>
 
 <script setup>
-// The ways to take a course. materials: link to an in-person course's
-// materials here, for places that don't show them elsewhere.
+// The ways to take a course.
 import { computed } from "vue";
 import { available, inPerson } from "~~/lib/catalogue/course.mjs";
 
 const props = defineProps({
   course: { type: Object, required: true },
-  materials: { type: Boolean, default: true },
 });
 
 const bookable = computed(
   () => props.course.bookings === "open" && props.course.booking,
 );
 </script>
+
+<style scoped>
+/* Bootstrap fades disabled buttons, but people still need to read this one. */
+.closed {
+  --bs-btn-disabled-opacity: 1;
+  --bs-btn-disabled-color: var(--phs-text-muted);
+  --bs-btn-disabled-bg: var(--phs-liberty-10);
+  --bs-btn-disabled-border-color: var(--phs-text-muted);
+}
+</style>

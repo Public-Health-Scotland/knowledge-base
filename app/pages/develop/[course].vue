@@ -15,7 +15,7 @@
       </b-col>
       <b-col cols="12" lg="4">
         <b-card no-body class="mb-4">
-          <CourseOffers :course="course" :materials="false" />
+          <CourseOffers :course="course" />
         </b-card>
 
         <b-card v-if="course.tags.includes('r')" class="mb-5 pathway-notice">
