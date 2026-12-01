@@ -68,7 +68,10 @@ jobs:
           npm run docs:check -- --format github --advisory
           npm run catalogue:check -- --advisory
 
+      # Broken links stop CI but not a deployment (modules/prerender.js).
       - name: Generate static site
+        env:
+          KB_STRICT_LINKS: "true"
         run: npm run generate
 
       - name: Install browser for end-to-end tests

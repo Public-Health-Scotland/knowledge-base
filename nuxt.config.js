@@ -93,7 +93,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      failOnError: true,
+      // modules/prerender.js decides instead, so one bad link in a doc can't
+      // stop the site updating.
+      failOnError: false,
       routes: ["/"],
     },
   },
