@@ -41,11 +41,11 @@ The site is built with [Nuxt 4](https://nuxt.com) (Vue 3) and [Bootstrap 5](http
 # install dependencies
 npm install
 
-# download the documentation from technical-docs (run again to update it)
-npm run docs:fetch
-
 # serve with hot reload at http://localhost:3000
 npm run dev
+
+# update the docs and courses from technical-docs now
+npm run docs:fetch
 
 # generate the static site into .output/public (what CI runs on deploy)
 npm run generate
@@ -54,11 +54,24 @@ npm run generate
 npm run preview
 ```
 
+### Local content
+
+Docs, courses and resources come from [technical-docs](https://github.com/Public-Health-Scotland/technical-docs). `npm run dev` downloads them into `.content-src/technical-docs` when they're missing or over a day old. After that it works offline, with the last download. Run `npm run docs:fetch` to update them sooner, and before the first `npm run generate` if you haven't run `npm run dev`.
+
+Edits to docs, courses and resources show within a few seconds, as the dev server restarts. Edits in `.content-src` are never overwritten unless you run `npm run docs:fetch -- --force`.
+
+To work on content and the app together, use your own technical-docs checkout by adding its path to a `.env` file here (not committed):
+
+```
+KB_DOCS_DIR=../technical-docs
+```
+
+Nothing is downloaded while it's set. `KB_DOCS_REF` picks a technical-docs branch to download instead of `main`.
+
 ### Documentation pages
 
 The pages under `/docs/` are built from the [technical-docs](https://github.com/Public-Health-Scotland/technical-docs) repository when the site is generated, so visitors' browsers never call the GitHub API. Each folder in technical-docs is a section (its `README.md` is the section page) and each Markdown file in it is a document, at `/docs/<section>/<document>/`. Addresses are made from the names, e.g. `Posit Infrastructure/FAQs.md` is `/docs/posit-infrastructure/faqs/`.
 
-- To build from your own technical-docs checkout, set `KB_DOCS_DIR`, e.g. `KB_DOCS_DIR=../technical-docs npm run dev`.
 - Links in technical-docs that point to files which don't exist are listed as warnings during `npm run generate`.
 - A doc can start with optional details between two `---` lines: `title`, `description`, `order` (position in its section), `author`, `last_reviewed` and `review_interval` (months). They're read in `lib/docs/frontmatter.mjs`. A value that can't be used is reported and ignored, so it never stops the build.
 - Docs pages show breadcrumbs, a contents list (from `##` and `###` headings), previous and next links in section order, and copy buttons on code. GitHub callouts such as `> [!NOTE]` and `> [!WARNING]` are shown with their label. Styles are in `app/assets/css/content.css`.
@@ -71,7 +84,7 @@ The pages under `/docs/` are built from the [technical-docs](https://github.com/
 
 Courses and resources are kept in [technical-docs](https://github.com/Public-Health-Scotland/technical-docs), one YAML file each in `.courses` and `.resources`. `_template.yml` in each folder explains every field. They're read when the site is built, and pages use them with `import { courses, resources } from "#catalogue"` (`modules/catalogue.js`). The whole list is published as `/api/catalogue.json`.
 
-`schemas/` says what each file can contain. `npm run catalogue:check` explains any problems. An entry with a problem is left out of the site and reported in the build log, so it can't stop other content being published. The build only stops if there are no courses at all.
+`schemas/` says what each file can contain. `npm run catalogue:check` explains any problems. An entry with a problem is left out of the site and reported in the build log, so it can't stop other content being published. The build only stops if there are no courses at all. To change what a file can contain, see [CONTRIBUTING](CONTRIBUTING.md#changing-the-course-format).
 
 ### Links to other sites
 

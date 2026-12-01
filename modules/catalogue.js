@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { addTemplate, defineNuxtModule, useLogger } from "nuxt/kit";
 import { loadCatalogue } from "../lib/catalogue/load.mjs";
+import { isContent } from "../lib/watch-content.mjs";
 
 export default defineNuxtModule({
   meta: { name: "catalogue" },
@@ -40,8 +41,16 @@ export default defineNuxtModule({
         `export const courses = JSON.parse(${json(courses)});\nexport const resources = JSON.parse(${json(resources)});\n`,
     });
     nuxt.options.alias["#catalogue"] = template.dst;
-    // Editing an entry restarts the dev server so the change shows.
-    nuxt.options.watch.push(join(dir, ".courses"), join(dir, ".resources"));
+    // Editing content restarts the dev server, so the change shows. Nuxt only
+    // restarts by itself for a watched file, not for files in a folder.
+    if (nuxt.options.dev) {
+      nuxt.options.watch.push(dir);
+      nuxt.hook("builder:watch", (_event, path) => {
+        if (isContent(dir, resolve(nuxt.options.srcDir, path))) {
+          return nuxt.callHook("restart");
+        }
+      });
+    }
 
     nuxt.hook("nitro:config", (config) => {
       config.publicAssets ||= [];
