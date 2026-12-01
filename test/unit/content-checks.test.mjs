@@ -126,6 +126,19 @@ describe("checkDocs", () => {
     expect(result.diagnostics.find((d) => d.code === "KB010").line).toBe(11);
   });
 
+  it("checks links and images written in HTML", () => {
+    const found = result.diagnostics.filter(
+      (d) => d.file === "Bad Section/HTML Links.md" && d.code === "KB003",
+    );
+    expect(found.map((d) => [d.line, d.message.match(/"([^"]+)"/)[1]])).toEqual(
+      [
+        [3, "/develop/nope/"],
+        [5, "Missing.md"],
+        [7, "missing.png"],
+      ],
+    );
+  });
+
   it("suggests the fix for links and names it can work out", () => {
     const fixes = result.diagnostics.map((d) => d.fix).filter(Boolean);
     expect(fixes).toEqual(

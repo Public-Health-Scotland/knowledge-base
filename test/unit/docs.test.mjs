@@ -254,6 +254,52 @@ describe("ids in rendered docs", () => {
     ).toContain('href="/docs/r/guide/#naming"');
   });
 
+  it("resolves links and images written in HTML, as in Markdown", () => {
+    const warnings = [];
+    const html = (source, exists = true) =>
+      renderMarkdown(source, {
+        path: "R/a.md",
+        links: {
+          ...links,
+          exists: () => exists,
+          fallback: (path, attribute) =>
+            `https://example.org/${attribute}/${path}`,
+        },
+        warn: (message) => warnings.push(message),
+      });
+    expect(html('<a href="Guide.md#naming">x</a>')).toContain(
+      'href="/docs/r/guide/#naming"',
+    );
+    expect(html("<img src='b.png' alt='x'>")).toContain(
+      'src="https://example.org/src/R/b.png"',
+    );
+    expect(warnings).toEqual([]);
+
+    // A missing page is reported, and never left for the build to follow.
+    expect(html('<a href="/develop/nope/">x</a>', false)).toContain(
+      'href="https://example.org/href/develop/nope"',
+    );
+    expect(html('<a href="../../x.md">x</a>', false)).toBe("<p><a>x</a></p>\n");
+    expect(warnings).toHaveLength(2);
+  });
+
+  it("drops a heading link that can't be decoded", () => {
+    expect(render("[a](Guide.md#%E0%A4%A)")).toContain('href="/docs/r/guide/"');
+  });
+
+  it("doesn't let disguised addresses through", () => {
+    for (const href of [
+      "javascript:alert(1)",
+      " java\nscript:alert(1)",
+      "//evil.example/x",
+      "data:text/html,x",
+    ]) {
+      expect(render(`<a href="${href}">x</a>`)).not.toMatch(
+        /href="(?:\s*java|\/\/|data)/,
+      );
+    }
+  });
+
   it("leaves ids that already have the prefix alone", () => {
     expect(render('<h2 id="user-content-x">x</h2>')).toBe(
       '<h2 id="user-content-x">x</h2>',
