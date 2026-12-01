@@ -112,6 +112,12 @@ npm test
 npm run test:e2e
 ```
 
+### Dependencies
+
+Every Monday, `.github/workflows/dependency-check.yml` looks for vulnerabilities and updates. It opens one issue, labelled `dependencies`, if there's a high or critical vulnerability or a new version of Nuxt, keeps it up to date, and closes it when both are dealt with. `npm run deps:check` shows the same report.
+
+GitHub turns scheduled workflows off after 60 days without activity in the repository. They can be turned back on from the Actions tab.
+
 ## Deployment
 
 |                |                                                                                                                                                                                                                |
