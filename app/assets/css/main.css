@@ -170,3 +170,25 @@ a:not(.btn, .nav-link, .dropdown-item, .list-group-item, .navbar-brand):hover {
 #main-content:focus {
   outline: none;
 }
+
+/*
+ * Links to other sites (components/ExternalLink.vue, and in docs). The icon is
+ * lucide's external-link. The word joiner keeps it on the same line as the
+ * last word.
+ */
+.external-link::after {
+  padding-left: 0.85em;
+  margin-left: 0.25em;
+  content: "\2060";
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E")
+    center / 0.85em no-repeat;
+}
+
+/* High contrast modes remove backgrounds, which the icon is drawn with. */
+@media (forced-colors: active) {
+  .external-link::after {
+    background-color: linktext;
+    forced-color-adjust: none;
+  }
+}

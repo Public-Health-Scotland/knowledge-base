@@ -49,15 +49,6 @@
       </template>
     </PageHeader>
 
-    <b-row cols="1">
-      <b-col>
-        <b-alert v-model="showClosedNotice" variant="secondary" dismissible>
-          In-person courses, including waitlists, are currently closed. Online
-          courses are still available.
-        </b-alert>
-      </b-col>
-    </b-row>
-
     <b-row cols="1" cols-sm="2" cols-lg="3" class="mt-4">
       <b-col>
         <h4 class="mb-3">Courses</h4>
@@ -91,40 +82,7 @@
             </b-card-text>
 
             <template #footer>
-              <b-list-group flush>
-                <b-list-group-item
-                  v-if="course.f2f != ''"
-                  class="d-flex justify-content-between align-items-center"
-                >
-                  In-Person Course
-                  <!-- <b-button
-                      v-b-modal.booking-modal
-                      variant="primary"
-                      @click="selectedCourse = course">
-                      Book
-                    </b-button> -->
-                  <b-button variant="secondary" disabled> Closed </b-button>
-                </b-list-group-item>
-                <b-list-group-item
-                  v-if="course.online != ''"
-                  class="d-flex justify-content-between align-items-center"
-                >
-                  Online Course
-                  <b-button
-                    :href="course.online"
-                    target="_blank"
-                    variant="info"
-                  >
-                    Start
-                  </b-button>
-                </b-list-group-item>
-                <b-list-group-item
-                  v-if="course.f2f == '' && course.online == ''"
-                  class="coming-soon ms-auto"
-                >
-                  <i>Coming Soon</i>
-                </b-list-group-item>
-              </b-list-group>
+              <CourseOffers :course="course" />
             </template>
           </b-card>
         </div>
@@ -169,26 +127,24 @@
                   class="d-flex justify-content-between align-items-center"
                 >
                   Guidance
-                  <b-button
-                    :href="resource.richLink"
-                    target="_blank"
-                    variant="primary"
+                  <ExternalLink
+                    :href="resource.link"
+                    :label="`Open ${resource.title}`"
+                    class="btn btn-primary"
+                    >Open</ExternalLink
                   >
-                    Open
-                  </b-button>
                 </b-list-group-item>
                 <b-list-group-item
                   v-if="resource.type == 'Textbook'"
                   class="d-flex justify-content-between align-items-center"
                 >
                   Textbook
-                  <b-button
+                  <ExternalLink
                     :href="resource.link"
-                    target="_blank"
-                    variant="primary"
+                    :label="`Open ${resource.title}`"
+                    class="btn btn-primary"
+                    >Open</ExternalLink
                   >
-                    Open
-                  </b-button>
                 </b-list-group-item>
               </b-list-group>
             </template>
@@ -196,35 +152,12 @@
         </div>
       </b-col>
     </b-row>
-
-    <b-modal id="booking-modal" size="xl" lazy>
-      If this content doesn't load,
-      <a target="_blank" :href="selectedCourse.f2f">click here</a> to open in a
-      browser tab.
-      <br />
-      <div v-if="selectedCourse.f2f">
-        <iframe
-          width="640px"
-          height="1550px"
-          :src="selectedCourse.f2f"
-          frameborder="0"
-          marginwidth="0"
-          marginheight="0"
-          style="border: none; width: 100%"
-          allowfullscreen
-          webkitallowfullscreen
-          mozallowfullscreen
-          msallowfullscreen
-        >
-        </iframe>
-      </div>
-    </b-modal>
   </div>
 </template>
 
 <script>
-import courses from "@/assets/courses.json";
-import resources from "@/assets/resources.json";
+import { available, matches } from "~~/lib/catalogue/course.mjs";
+import { courses, resources } from "#catalogue";
 
 export default {
   data() {
@@ -233,8 +166,6 @@ export default {
       resources,
       selectedTags: [],
       selectedTypes: [],
-      selectedCourse: {},
-      showClosedNotice: true,
       search: "",
       filterSelected: ["Online Course", "In-Person Course", "Textbook"],
     };
@@ -258,27 +189,10 @@ export default {
       let courses = this.courses;
 
       if (!this.filterSelected.includes("Coming Soon")) {
-        courses = courses.filter(
-          (course) => course.f2f != "" || course.online != "",
-        );
+        courses = courses.filter(available);
       }
 
-      if (this.search.length > 0 && this.search.length <= 1) {
-        courses = courses.filter((course) => {
-          if (course.tags.includes(this.search.toLowerCase())) return true;
-          else return false;
-        });
-      } else if (this.search.length > 1) {
-        courses = courses.filter((course) => {
-          if (course.title.toLowerCase().includes(this.search.toLowerCase()))
-            return true;
-          else if (
-            course.description.toLowerCase().includes(this.search.toLowerCase())
-          )
-            return true;
-          else return false;
-        });
-      }
+      courses = courses.filter((course) => matches(course, this.search));
 
       if (
         this.filterSelected.includes("In-Person Course") &&
@@ -317,24 +231,9 @@ export default {
         resources = resources.filter((resource) => resource.link != "");
       }
 
-      if (this.search.length > 0 && this.search.length <= 1) {
-        resources = resources.filter((resource) => {
-          if (resource.tags.includes(this.search.toLowerCase())) return true;
-          else return false;
-        });
-      } else if (this.search.length > 1) {
-        resources = resources.filter((resource) => {
-          if (resource.title.toLowerCase().includes(this.search.toLowerCase()))
-            return true;
-          else if (
-            resource.description
-              .toLowerCase()
-              .includes(this.search.toLowerCase())
-          )
-            return true;
-          else return false;
-        });
-      }
+      resources = resources.filter((resource) =>
+        matches(resource, this.search),
+      );
 
       resources = resources.filter((resource) => {
         if (this.filterSelected.includes(resource.type)) return true;
@@ -389,20 +288,12 @@ b-dropdown {
   margin-right: 15px;
 }
 
-.alert-dismissible {
-  margin-top: 1rem;
-}
-
 .grid {
   display: grid;
 }
 
 .card-footer {
   background-color: var(--phs-white);
-}
-
-.coming-soon {
-  color: var(--phs-blue);
 }
 
 footer {

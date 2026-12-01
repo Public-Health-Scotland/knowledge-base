@@ -11,15 +11,15 @@ The PHS Data Science Knowledge Base is a web app that collates all resources rel
 ├── app                        // application source (Nuxt 4)
 │   ├── app.vue                // root component
 │   ├── assets                 // stylesheets and data
-│   │   ├── courses.json       // data for courses and content
-│   │   ├── doc-redirects.json // old documentation addresses and where they moved
-│   │   └── resources.json     // data for other resources (e.g. textbooks)
+│   │   └── doc-redirects.json // old documentation addresses and where they moved
 │   ├── components             // shared components
 │   ├── layouts
 │   │   └── default.vue        // site-wide template
 │   └── pages                  // one file per route
+├── lib/catalogue              // reads and checks the courses and resources
 ├── lib/docs                   // reads and renders technical-docs at build time
-├── modules/docs.js            // adds every doc page to the build
+├── modules                    // add the docs pages and courses to the build
+├── schemas                    // what each course and resource file can contain
 ├── server                     // build-time data for the docs pages
 ├── public                     // files served as-is (images, video, CNAME)
 ├── scripts                    // development scripts
@@ -66,6 +66,16 @@ The pages under `/docs/` are built from the [technical-docs](https://github.com/
 - `npm run docs:check` checks the content and explains how to fix each problem. The rules, their wording and the reference for technical-docs' contributing guide (`npm run docs:check -- --rules`) are all in `lib/docs/rules.mjs`. CI runs it as a report only, since content problems are fixed in technical-docs.
 - The live site rebuilds within 30 minutes of a change to technical-docs (see `.github/workflows/deploy.yml`).
 - Older addresses, such as `/docs/Posit%20Infrastructure?doc=FAQs.md`, redirect to the new ones using `app/assets/doc-redirects.json`. If a document is renamed or moved, add its old address there, e.g. `"/docs/r/old-name": "/docs/r/new-name/"`, so bookmarks keep working.
+
+### Courses and resources
+
+Courses and resources are kept in [technical-docs](https://github.com/Public-Health-Scotland/technical-docs), one YAML file each in `.courses` and `.resources`. `_template.yml` in each folder explains every field. They're read when the site is built, and pages use them with `import { courses, resources } from "#catalogue"` (`modules/catalogue.js`). The whole list is published as `/api/catalogue.json`.
+
+`schemas/` says what each file can contain. `npm run catalogue:check` explains any problems. An entry with a problem is left out of the site and reported in the build log, so it can't stop other content being published. The build only stops if there are no courses at all.
+
+### Links to other sites
+
+Use `<ExternalLink href="…">`, which opens a new tab and says so with an icon, to screen readers and in its tooltip. Links in docs get the same when they're rendered (`lib/external-links.mjs`). The end-to-end tests check every page.
 
 ### Styles and brand
 

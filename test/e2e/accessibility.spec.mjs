@@ -47,4 +47,34 @@ for (const path of pages(SITE_DIR)) {
     );
     expect(summary).toEqual([]);
   });
+
+  test(`${path} says which links open in a new tab`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const wrong = await page.locator("a[href]").evaluateAll((links) => {
+      const said = " (opens in new tab)";
+      const text = (a) => a.innerText.replace(/\s+/g, " ").trim();
+      return links
+        .filter(
+          (a) =>
+            a.target === "_blank" ||
+            (/^https?:$/.test(a.protocol) &&
+              ![location.host, "kb.publichealthscotland.scot"].includes(
+                a.host,
+              )),
+        )
+        .filter(
+          (a) =>
+            !a.classList.contains("external-link") ||
+            a.target !== "_blank" ||
+            !a.relList.contains("noopener") ||
+            !a.ariaLabel?.endsWith(said) ||
+            !a.ariaLabel.includes(text(a)) ||
+            !a.title.endsWith(said) ||
+            getComputedStyle(a, "::after").maskImage === "none",
+        )
+        .map((a) => a.outerHTML.slice(0, 200));
+    });
+    expect(wrong).toEqual([]);
+  });
 }

@@ -221,3 +221,124 @@ test("home page icons stay still for people who ask for less motion", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await coursesIconPlaysOnFocus(page)).toBe(false);
 });
+
+test("in-person courses that aren't running have a readable Closed button", async ({
+  page,
+}) => {
+  const closed = (name) =>
+    page.getByRole("button", { name: `Closed ${name} in-person course` });
+
+  await page.goto("/develop/");
+  const card = page.locator(".card", {
+    has: page.getByRole("heading", { name: "R Shiny", exact: true }),
+  });
+  await expect(card.getByRole("button", { name: /^Closed/ })).toBeDisabled();
+  await expect(card.getByRole("link", { name: /^Materials/ })).toHaveCount(0);
+  await expect(page.getByText("including waitlists")).toHaveCount(0);
+
+  await page.goto("/develop/r-shiny/");
+  await expect(closed("R Shiny")).toBeDisabled();
+  await expect(
+    page.getByRole("link", { name: /RShiny-training/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Book/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Book/ })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Data Visualisation in R" }),
+  ).toBeVisible();
+});
+
+test("the Closed button is shown everywhere and has enough contrast", async ({
+  page,
+}) => {
+  for (const [path, count] of [
+    ["/develop/", 3],
+    ["/develop/r-pathway/", 3],
+    ["/develop/introduction-to-git/", 1],
+    ["/develop/introduction-to-r/", 1],
+    ["/develop/r-shiny/", 1],
+  ]) {
+    await page.goto(path);
+    const buttons = page.getByRole("button", { name: /^Closed .+ course$/ });
+    await expect(buttons).toHaveCount(count);
+    for (const button of await buttons.all()) {
+      await expect(button).toBeDisabled();
+      // axe doesn't check the contrast of disabled buttons.
+      const contrast = await button.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const luminance = (colour) => {
+          const [r, g, b] = colour.match(/[\d.]+/g).map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const [dark, light] = [style.color, style.backgroundColor]
+          .map(luminance)
+          .sort((a, b) => a - b);
+        return style.opacity === "1" ? (light + 0.05) / (dark + 0.05) : 0;
+      });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
+test("the course list and schemas are published", async ({ request }) => {
+  const list = await (await request.get("/api/catalogue.json")).json();
+  expect(list.courses.length).toBeGreaterThan(0);
+  expect(list.courses[0]).toHaveProperty("slug");
+  for (const name of ["course", "resource"]) {
+    expect((await request.get(`/schemas/${name}.schema.json`)).ok()).toBe(true);
+  }
+});
+
+test("develop page search finds courses by their tags", async ({ page }) => {
+  await page.goto("/develop/");
+  const search = page.getByRole("searchbox", {
+    name: "Search courses and resources",
+  });
+  const heading = (name) => page.getByRole("heading", { name, exact: true });
+
+  await search.fill("modelling");
+  await expect(heading("Introduction to Git")).toHaveCount(0);
+  await expect(heading("Introduction to decision trees in R")).toBeVisible();
+
+  await search.fill("r");
+  await expect(heading("Introduction to R")).toBeVisible();
+  await expect(heading("Introduction to Git")).toHaveCount(0);
+});
+
+test("the R pathway lists courses by their level and tags", async ({
+  page,
+}) => {
+  await page.goto("/develop/r-pathway/");
+  for (const name of [
+    "Introduction to R",
+    "SQL in R",
+    "R Shiny",
+    "Introduction to Git",
+  ]) {
+    await expect(
+      page.getByRole("link", { name, exact: true }).first(),
+    ).toBeVisible();
+  }
+});
+
+test("course links are named in full for screen readers and tooltips", async ({
+  page,
+}) => {
+  await page.goto("/develop/introduction-to-r/");
+  const name = "Start Introduction to R course (opens in new tab)";
+  const start = page.getByRole("link", { name, exact: true });
+  await expect(start).toHaveText("Start");
+  await expect(start).toHaveAttribute("title", name);
+
+  // Chrome would otherwise give the tooltip to screen readers as well.
+  const client = await page.context().newCDPSession(page);
+  const { nodes } = await client.send("Accessibility.getFullAXTree");
+  const links = nodes.filter((node) =>
+    node.name?.value.endsWith("(opens in new tab)"),
+  );
+  expect(links.length).toBeGreaterThan(1);
+  expect(links.filter((node) => node.description?.value)).toEqual([]);
+});

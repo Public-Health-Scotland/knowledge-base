@@ -8,12 +8,9 @@
         <template v-if="page.about.author">
           <dt>Author</dt>
           <dd>
-            <a
-              :href="`https://github.com/${page.about.author}`"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{ page.about.author }}</a
-            >
+            <ExternalLink :href="`https://github.com/${page.about.author}`">{{
+              page.about.author
+            }}</ExternalLink>
           </dd>
         </template>
         <template v-if="page.about.lastReviewed">
@@ -26,16 +23,16 @@
 
       <ul class="doc-actions list-unstyled d-print-none">
         <li v-if="page.editUrl">
-          <a :href="page.editUrl" target="_blank" rel="noopener noreferrer">
+          <ExternalLink :href="page.editUrl">
             <Icon name="lucide:square-pen" size="18" aria-hidden="true" />
             Suggest a change
-          </a>
+          </ExternalLink>
         </li>
         <li v-if="page.githubUrl">
-          <a :href="page.githubUrl" target="_blank" rel="noopener noreferrer">
+          <ExternalLink :href="page.githubUrl">
             <Icon name="lucide:github" size="18" aria-hidden="true" />
             View on GitHub
-          </a>
+          </ExternalLink>
         </li>
       </ul>
     </section>
