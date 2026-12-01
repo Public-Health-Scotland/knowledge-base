@@ -6,6 +6,7 @@
     "node": ">=22.22.3"
   },
   "scripts": {
+    "predev": "node scripts/fetch-docs.mjs --if-stale",
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",

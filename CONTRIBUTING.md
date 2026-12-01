@@ -16,6 +16,7 @@ The following is a set of guidelines for contributing, hosted on GitHub. These g
 - [Suggesting Enhancements](#suggesting-enhancements)
 - [Pull Requests](#pull-requests)
 - [Resources](#resources)
+- [Changing the course format](#changing-the-course-format)
 
 [Branching and Release Process](#branching-and-release-process)
 
@@ -119,7 +120,19 @@ While the prerequisites above must be satisfied prior to having your pull reques
 
 ### Resources
 
-If you have a suggestions for content on the social page, have developed internal materials for Data Science, or are looking to help develop a new course, we want to hear from you. The process to do this just now is to email the [PHS Data Science team](phs.datascience@phs.scot).
+Docs, courses and resources are kept in [technical-docs](https://github.com/Public-Health-Scotland/technical-docs), and its [contributing guide](https://github.com/Public-Health-Scotland/technical-docs/blob/main/CONTRIBUTING.md) explains how to add to them. They don't need a change here. For anything else, such as the social page or developing a new course, email the [PHS Data Science team](mailto:phs.datascience@phs.scot).
+
+### Changing the course format
+
+Each course and resource is a YAML file, checked against a schema. To add or change a field:
+
+1. Change `schemas/course.schema.json` or `schemas/resource.schema.json`. A field that isn't in the schema is an error, and leaves the entry off the site.
+2. Give an optional field a default in `lib/catalogue/load.mjs`, so pages can rely on it being there. Rules that a schema can't express go in `lib/catalogue/check.mjs`.
+3. Use it in `app/pages/develop/`.
+4. Add cases to `test/unit/catalogue.test.mjs`.
+5. Run `npm run dev` with `KB_DOCS_DIR` set (see [README - Local content](README.md#local-content)), and `npm run catalogue:check`.
+
+**Release the app before the content uses a new field**, then update `_template.yml` and the files in technical-docs. To remove a field, take it out of technical-docs first. The other way round, the live site would leave those entries out.
 
 ## Branching and Release Process
 
@@ -147,6 +160,13 @@ A major release (`vX.0.0`) bundles changes that must go live together - for exam
 3. **Nothing deploys yet.** Only merges to `main` deploy, so the live site is unaffected until the release pull request is merged.
 4. **Keep the release branch up to date.** Fixes to the live site still go to `main` as normal (patch or minor releases). After each one, merge `main` into `release/vX.0.0` so the fix isn't lost.
 5. **Finish with the release pull request.** When every planned change is merged and checked, work through the cut-over checklist in the release tracking issue, mark the release pull request as ready for review, and merge it. Merging tags the release and deploys it, as described in [README - Releases](README.md#releases).
+
+A minor release can be done the same way, when its changes need to go live together: run "Prepare Release" with `minor`.
+
+If a release depends on technical-docs changes that aren't merged, these repository variables let each repository's checks use the other's branch. Delete both after the release:
+
+- `KB_DOCS_REF`, in this repository: the technical-docs branch to build with, for pull requests to and from a release branch.
+- `KB_REF`, in technical-docs: the branch here that its checks come from.
 
 While a major release is in progress, don't run "Prepare Release" for a patch or minor release without first checking the version in `package.json` on both branches - the two release pull requests would otherwise propose overlapping version numbers.
 
