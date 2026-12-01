@@ -53,8 +53,7 @@
         </ul>
         <h5 v-if="course.timetable" class="pt-2">In-Person Timetable</h5>
         <p v-if="course.timetable">
-          This course is ran over <strong>{{ course.timetable }}</strong
-          >.
+          This course is ran over <strong>{{ course.timetable }}</strong>.
         </p>
         <h5 v-if="course.materials" class="pt-2">In-Person Materials</h5>
         <p v-if="course.materials">
