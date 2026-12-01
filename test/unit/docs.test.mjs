@@ -73,7 +73,7 @@ describe("collectDocs", () => {
 
   it("warns about documents in nested folders", () => {
     expect(warnings).toEqual([
-      '"Section One/Nested" is a folder inside a section; documents in it are not published.',
+      `"Section One/Nested" is a folder inside a section. Documents in it aren't published.`,
     ]);
   });
 
@@ -121,7 +121,7 @@ describe("loadDocs", () => {
 
   it("opens external links in a new tab and leaves email links alone", () => {
     expect(html).toContain(
-      '<a href="https://posit.co" target="_blank" rel="noopener noreferrer">',
+      '<a href="https://posit.co" target="_blank" rel="noopener noreferrer" class="external-link"',
     );
     expect(html).toContain('<a href="mailto:team@example.com">');
   });
@@ -136,7 +136,7 @@ describe("loadDocs", () => {
 
   it("protects raw HTML links and ids", () => {
     expect(html).toContain(
-      '<a href="https://example.org" target="_blank" rel="noopener noreferrer">Raw</a>',
+      '<a href="https://example.org" target="_blank" rel="noopener noreferrer" class="external-link" aria-label="Raw (opens in new tab)" title="Raw (opens in new tab)" aria-description="">Raw</a>',
     );
     expect(html).not.toContain('id="__nuxt"');
     expect(html).not.toContain("//evil.example");

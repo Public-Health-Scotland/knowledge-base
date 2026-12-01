@@ -11,15 +11,15 @@ The PHS Data Science Knowledge Base is a web app that collates all resources rel
 ├── app                        // application source (Nuxt 4)
 │   ├── app.vue                // root component
 │   ├── assets                 // stylesheets and data
-│   │   ├── courses.json       // data for courses and content
-│   │   ├── doc-redirects.json // old documentation addresses and where they moved
-│   │   └── resources.json     // data for other resources (e.g. textbooks)
+│   │   └── doc-redirects.json // old documentation addresses and where they moved
 │   ├── components             // shared components
 │   ├── layouts
 │   │   └── default.vue        // site-wide template
 │   └── pages                  // one file per route
+├── lib/catalogue              // reads and checks the courses and resources
 ├── lib/docs                   // reads and renders technical-docs at build time
-├── modules/docs.js            // adds every doc page to the build
+├── modules                    // add the docs pages and courses to the build
+├── schemas                    // what each course and resource file can contain
 ├── server                     // build-time data for the docs pages
 ├── public                     // files served as-is (images, video, CNAME)
 ├── scripts                    // development scripts
@@ -60,8 +60,26 @@ The pages under `/docs/` are built from the [technical-docs](https://github.com/
 
 - To build from your own technical-docs checkout, set `KB_DOCS_DIR`, e.g. `KB_DOCS_DIR=../technical-docs npm run dev`.
 - Links in technical-docs that point to files which don't exist are listed as warnings during `npm run generate`.
+- A doc can start with optional details between two `---` lines: `title`, `description`, `order` (position in its section), `author`, `last_reviewed` and `review_interval` (months). They're read in `lib/docs/frontmatter.mjs`. A value that can't be used is reported and ignored, so it never stops the build.
+- Docs pages show breadcrumbs, a contents list (from `##` and `###` headings), previous and next links in section order, and copy buttons on code. GitHub callouts such as `> [!NOTE]` and `> [!WARNING]` are shown with their label. Styles are in `app/assets/css/content.css`.
+- Search on the docs pages looks through the text of every doc. The build saves it as `/api/docs/search.json` (`lib/docs/search-index.mjs`), which is only downloaded when someone starts typing in the search box.
+- `npm run docs:check` checks the content and explains how to fix each problem. The rules, their wording and the reference for technical-docs' contributing guide (`npm run docs:check -- --rules`) are all in `lib/docs/rules.mjs`. CI runs it as a report only, since content problems are fixed in technical-docs.
 - The live site rebuilds within 30 minutes of a change to technical-docs (see `.github/workflows/deploy.yml`).
 - Older addresses, such as `/docs/Posit%20Infrastructure?doc=FAQs.md`, redirect to the new ones using `app/assets/doc-redirects.json`. If a document is renamed or moved, add its old address there, e.g. `"/docs/r/old-name": "/docs/r/new-name/"`, so bookmarks keep working.
+
+### Courses and resources
+
+Courses and resources are kept in [technical-docs](https://github.com/Public-Health-Scotland/technical-docs), one YAML file each in `.courses` and `.resources`. `_template.yml` in each folder explains every field. They're read when the site is built, and pages use them with `import { courses, resources } from "#catalogue"` (`modules/catalogue.js`). The whole list is published as `/api/catalogue.json`.
+
+`schemas/` says what each file can contain. `npm run catalogue:check` explains any problems. An entry with a problem is left out of the site and reported in the build log, so it can't stop other content being published. The build only stops if there are no courses at all.
+
+### Links to other sites
+
+Use `<ExternalLink href="…">`, which opens a new tab and says so with an icon, to screen readers and in its tooltip. Links in docs get the same when they're rendered (`lib/external-links.mjs`). The end-to-end tests check every page.
+
+### Styles and brand
+
+Colours, fonts and spacing come from the PHS brand tokens in `app/assets/styles/brand/`, which Bootstrap is built from. Pages use them as CSS custom properties, e.g. `color: var(--phs-purple)`. Stylelint rejects hex colours anywhere else, and `test/unit/brand.test.mjs` checks text colours meet WCAG AA contrast. The token names match PHS's shared brand tokens, so the folder can be replaced by published PHS web styles later. Fonts (Source Sans 3 and Source Code Pro) are bundled with the site.
 
 ### Checks
 
@@ -75,7 +93,8 @@ npm run lint:changed -- origin/main
 # unit tests
 npm test
 
-# end-to-end tests against the generated site (run `npm run generate` first -
+# end-to-end tests against the generated site, including an axe check of
+# every generated page for WCAG 2.2 AA problems (run `npm run generate` first -
 # the first run needs `npx playwright install chromium`)
 npm run test:e2e
 ```

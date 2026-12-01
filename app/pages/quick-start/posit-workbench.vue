@@ -1,17 +1,12 @@
 <template>
   <div>
-    <b-breadcrumb>
+    <PageHeader title="Quick Start - Posit Workbench" />
+    <b-breadcrumb class="mb-4">
       <b-breadcrumb-item to="/">Home</b-breadcrumb-item>
       <b-breadcrumb-item to="/docs"> Documentation </b-breadcrumb-item>
       <b-breadcrumb-item active>Quick Start Guides</b-breadcrumb-item>
       <b-breadcrumb-item active>Posit Workbench</b-breadcrumb-item>
     </b-breadcrumb>
-
-    <b-row class="pt-4">
-      <b-col>
-        <h3>Quick Start - Posit Workbench</h3>
-      </b-col>
-    </b-row>
 
     <div>
       <b-tabs v-model="tabIndex" class="mt-4" align="center">
@@ -84,12 +79,10 @@
                 <li>
                   In a supported browser (Microsoft Edge or Google Chrome),
                   navigate to the
-                  <a
-                    target="_blank"
+                  <ExternalLink
                     href="https://pwb-prod.publichealthscotland.org/"
+                    >PHS Posit Workbench</ExternalLink
                   >
-                    PHS Posit Workbench
-                  </a>
                   login page.
                 </li>
                 <li>
@@ -270,11 +263,9 @@
                     >Posit Support</NuxtLink
                   >
                   guidance here, including troubleshooting steps, a link to the
-                  <a
-                    target="_blank"
+                  <ExternalLink
                     href="https://teams.microsoft.com/l/team/19%3Ae9f55a12b7d94ef49877ff455a07f035%40thread.tacv2/conversations?groupId=ec4250f9-b70a-4f32-9372-a232ccb4f713&tenantId=10efe0bd-a030-4bca-809c-b5e6745e499a"
-                  >
-                    PHS Data and Intelligence Forum</a
+                    >PHS Data and Intelligence Forum</ExternalLink
                   >
                   for community support, and details on how to raise specific
                   issues.
@@ -338,8 +329,13 @@ export default {
 }
 
 .link {
-  color: #007bff;
+  color: var(--phs-link);
+  text-decoration: underline;
   cursor: pointer;
+}
+
+.link:hover {
+  color: var(--phs-link-hover);
 }
 
 .text-image {
